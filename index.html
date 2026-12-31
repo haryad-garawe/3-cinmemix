@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+
+  <title>CINEMIX — سینەما بە زمانی تۆ</title>
+  <meta name="description" content="CINEMIX، پلاتفۆرمی کوردی بۆ دۆزینەوە و هەڵسەنگاندنی فیلم و زنجیرەکان.">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="data/catalogue.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/sources.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="#home" class="logo">
+    <span class="logo-icon">C</span>
+    <span>CINEMIX</span>
+  </a>
+
+  <nav>
+    <a href="#home">سەرەتا</a>
+    <a href="#catalogue">فیلمەکان</a>
+    <a href="#reviews">هەڵسەنگاندن</a>
+    <a href="#watchlist">لیستی بینین</a>
+  </nav>
+
+  <button id="profileButton" class="profile-button">
+    هەژمار
+  </button>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">CINEMA. COMMUNITY. CULTURE.</span>
+
+      <h1>
+        سینەما،<br>
+        <span>بە شێوازی تۆ.</span>
+      </h1>
+
+      <p>
+        فیلمەکان بدۆزەرەوە، بۆچوونی خۆت بنووسە،
+        نمرەیان بدە و ئەوانەی دەتەوێت ببینیت هەڵبگرە.
+      </p>
+
+      <a href="#catalogue" class="primary-button">
+        دەست پێ بکە
+      </a>
+    </div>
+
+    <div class="hero-decoration">
+      <div class="hero-circle">
+        <span>CM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-area">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="گەڕان بەدوای فیلم یان زنجیرە..."
+      autocomplete="off"
+    >
+
+    <select id="typeFilter">
+      <option value="all">هەموو جۆرەکان</option>
+      <option value="movie">فیلم</option>
+      <option value="series">زنجیرە</option>
+    </select>
+
+    <select id="subtitleFilter">
+      <option value="all">هەموو ژێرنووسەکان</option>
+      <option value="yes">ژێرنووسی کوردی هەیە</option>
+      <option value="no">ژێرنووسی کوردی نییە</option>
+    </select>
+  </section>
+
+  <section class="section" id="catalogue">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EXPLORE</span>
+        <h2>فیلم و زنجیرەکان</h2>
+      </div>
+
+      <span id="resultCount">0 ئەنجام</span>
+    </div>
+
+    <div id="catalogueGrid" class="movie-grid">
+      <p class="empty-message">چاوەڕێ بکە...</p>
+    </div>
+
+    <p id="emptyMessage" class="empty-message" hidden>
+      هیچ ئەنجامێک نەدۆزرایەوە.
+    </p>
+
+  </section>
+
+  <section class="section" id="reviews">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">COMMUNITY</span>
+        <h2>هەڵسەنگاندنەکان</h2>
+      </div>
+    </div>
+
+    <div id="reviewFeed" class="review-grid">
+      <p class="empty-message">هێشتا هەڵسەنگاندنێک نییە.</p>
+    </div>
+
+  </section>
+
+  <section class="section" id="watchlist">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR COLLECTION</span>
+        <h2>لیستی بینینم</h2>
+      </div>
+    </div>
+
+    <div id="watchlistGrid" class="movie-grid">
+      <p class="empty-message">لیستەکەت بەتاڵە.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- MOVIE DETAILS -->
+
+<dialog id="detailsDialog" class="dialog">
+  <button id="closeDetails" class="close-button" aria-label="داخستن">
+    ×
+  </button>
+
+  <div id="detailsContent"></div>
+</dialog>
+
+<!-- PROFILE -->
+
+<dialog id="profileDialog" class="dialog profile-dialog">
+  <button id="closeProfile" class="close-button" aria-label="داخستن">
+    ×
+  </button>
+
+  <h2>هەژماری من</h2>
+
+  <label for="profileName">ناوی پیشاندان</label>
+
+  <input
+    id="profileName"
+    type="text"
+    maxlength="40"
+    placeholder="ناوەکەت بنووسە"
+  >
+
+  <button id="saveProfile" class="primary-button">
+    پاشەکەوتکردن
+  </button>
+</dialog>
+
+<footer class="footer">
+  <a href="#home" class="logo">CINEMIX</a>
+
+  <p>بۆ ئەوانەی خۆشیان دەوێت سینەما ببینن.</p>
+
+  <span>© 2026 CINEMIX</span>
+</footer>
+
+</body>
+</html>
